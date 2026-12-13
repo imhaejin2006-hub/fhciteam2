@@ -24,10 +24,10 @@
 // ===================== 설정: 여기만 고치면 됩니다 =====================
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxOMfuEz6QrvEJGlZfGNQZXNcVQycDD77WMy4bXP9RPo86ewSUQHNaTtVOszyMcaOeA/exec'; // Apps Script 배포 주소 (/exec)
 const MAZE_LINKS = {
-  1: '',   // [Set 1] A-B  ← Maze 공유 링크 붙여 넣기
-  2: '',   // [Set 1] B-A
-  3: '',   // [Set 2] A-B
-  4: '',   // [Set 2] B-A
+  1: 'https://t.maze.co/620632263',   // study 1 · [Set 1] A-B (ver1→ver2)
+  2: 'https://t.maze.co/620641776',   // study 2 · [Set 1] B-A (ver2→ver1)
+  3: 'https://t.maze.co/622666634',   // study 3 · [Set 2] A-B (ver1→ver2)
+  4: 'https://t.maze.co/622690895',   // study 4 · [Set 2] B-A (ver2→ver1)
 };
 // =====================================================================
 // 참가자 1명 = 이 브라우저 1개. 같은 브라우저로 다시 열면 같은 그룹 링크로 보냄 (새로고침·재접속 대비)
@@ -58,7 +58,7 @@ const MAZE_LINKS = {
   }
 
   const url = links[group];
-  if (TEST) { show('<h1>테스트: 그룹 ' + group + '</h1><p>' + (url ? '이동할 링크: ' + url.replace(/</g, '&lt;') : '⚠️ config.js에 이 그룹 링크가 비어 있어요') + '</p>'); return; }
+  if (TEST) { show('<h1>테스트: 그룹 ' + group + '</h1><p>' + (url ? '이동할 링크: ' + url.replace(/</g, '&lt;') : '⚠️ index.html에 이 그룹 링크가 비어 있어요') + '</p>'); return; }
   if (!url) { show('<h1>링크 준비 중이에요</h1><p>진행자에게 문의해 주세요. (그룹 ' + group + ' 링크 없음)</p>'); return; }
   location.replace(url);
   setTimeout(() => show('<h1>자동으로 이동하지 않나요?</h1><a class="btn" href="' + url.replace(/"/g, '&quot;') + '">테스트 시작하기</a>'), 2500);
